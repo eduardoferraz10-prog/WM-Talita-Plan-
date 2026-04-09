@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WMA — Plano de Performance | Talita</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0f0f0f;color:#fff;font-family:Inter,sans-serif;min-height:100vh}
+:root{--gold:#C9A84C;--card:#1a1a1a;--border:#2a2a2a}
+.header{background:#111;border-bottom:1px solid var(--border);padding:14px 16px}
+.header h1{color:var(--gold);font-size:16px;font-weight:800;letter-spacing:1px}
+.header p{color:#555;font-size:11px;margin-top:2px}
+.tabs{background:#111;border-bottom:1px solid var(--border);overflow-x:auto;white-space:nowrap}
+.tabs button{background:none;border:none;color:#666;padding:12px 14px;cursor:pointer;font-size:12px;border-bottom:2px solid transparent;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.tabs button.active{color:var(--gold);font-weight:700;border-bottom:2px solid var(--gold)}
+.content{padding:16px 14px;max-width:900px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:14px}
+.stitle{color:var(--gold);font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px}
+.stats{display:grid;gap:8px;margin-bottom:14px}
+.s2{grid-template-columns:1fr 1fr}
+.s3{grid-template-columns:1fr 1fr 1fr}
+.stat{background:#111;border:1px solid var(--border);border-radius:10px;padding:12px 10px;text-align:center}
+.stat-val{font-size:22px;font-weight:800}
+.stat-lbl{color:#888;font-size:11px;margin-top:2px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+p{color:#ccc;font-size:13px;line-height:1.8}
+.rule{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid #1a1a1a}
+.rt{color:#fff;font-weight:700;font-size:13px}
+.rs{color:#666;font-size:11px}
+.ci{color:#ccc;font-size:12px;padding:6px 0;border-bottom:1px solid #222;display:flex;gap:8px}
+.ci span{color:var(--gold)}
+.table-wrap{overflow-x:auto;margin-top:4px}
+table{width:100%;border-collapse:collapse;font-size:11px}
+th{background:#111;color:var(--gold);padding:8px 5px;text-align:left;border-bottom:1px solid var(--border);white-space:nowrap}
+td{padding:3px 3px;border-bottom:1px solid #1f1f1f}
+input[type=text],select{background:#111;color:#fff;border:1px solid var(--border);border-radius:4px;padding:4px 5px;font-size:11px;width:100%}
+.btn-add{margin-top:10px;background:var(--gold);color:#0f0f0f;border:none;border-radius:6px;padding:7px 16px;font-weight:700;cursor:pointer;font-size:12px}
+.btn-del{background:none;color:#444;border:none;cursor:pointer;font-size:14px;padding:0 4px}
+.funil-step{background:#111;border-radius:8px;padding:10px 12px;margin-bottom:6px}
+.funil-row{display:flex;justify-content:space-between;margin-bottom:4px}
+.bar-bg{background:#222;border-radius:4px;height:5px}
+.bar-fill{height:5px;border-radius:4px;transition:width .3s}
+.receita-box{margin-top:12px;background:#0d1f0d;border:1px solid #2a4a2a;border-radius:8px;padding:12px 14px}
+input[type=range]{width:100%;accent-color:var(--gold);margin-top:6px}
+.screen{display:none}
+.screen.active{display:block}
+.tg{background:#0d1f0d;border:1px solid #2a4a2a;border-radius:10px;padding:14px}
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>WIN MAKERS ACADEMY</h1>
+  <p>Sistema de Performance — Talita Rodrigues</p>
+</div>
+<div class="tabs">
+  <button class="active" onclick="showTab(0)">Introdução</button>
+  <button onclick="showTab(1)">Funil KPI</button>
+  <button onclick="showTab(2)">Escolas</button>
+  <button onclick="showTab(3)">Embaixadores</button>
+  <button onclick="showTab(4)">Palestras</button>
+  <button onclick="showTab(5)">Alunos & Pais</button>
+  <button onclick="showTab(6)">Diário</button>
+</div>
+<div class="content">
+
+<!-- INTRODUÇÃO -->
+
+<div class="screen active" id="s0">
+  <div class="card" style="border-color:#3a2a00">
+    <div class="stitle">Por que este sistema existe</div>
+    <p>Talita tem <strong style="color:var(--gold)">oratória, presença e capacidade de persuasão</strong>. São qualidades raras. Mas qualidade sem execução não gera resultado — gera potencial desperdiçado.<br><br>
+    O problema não é falta de talento. É falta de <strong style="color:var(--gold)">sistema</strong>. Ela nunca trabalhou com metas, registro e accountability. Isso é treinável — mas exige um ambiente onde o que não é registrado não existe, e o que não é entregue não é pago.</p>
+  </div>
+  <div class="card">
+    <div class="stitle">Nova estrutura de remuneração</div>
+    <div class="grid2">
+      <div style="background:#111;border-radius:10px;padding:14px">
+        <div style="color:#aaa;font-size:11px">Base fixa</div>
+        <div style="color:#fff;font-size:24px;font-weight:800">R$ 2.500</div>
+        <div style="color:#555;font-size:11px;margin-top:4px">Exige presença, comunicação e registro diário.</div>
+      </div>
+      <div class="tg">
+        <div style="color:#5CB85C;font-size:11px">Bônus por performance</div>
+        <div style="color:var(--gold);font-size:24px;font-weight:800">+ R$ 2.500</div>
+        <div style="color:#555;font-size:11px;margin-top:4px">Ela decide o quanto ganha com o resultado.</div>
+      </div>
+    </div>
+    <div class="stitle">Critérios para o bônus</div>
+    <div class="ci"><span>✓</span> 20 ligações/dia para escolas (mín. 5 dias/semana)</div>
+    <div class="ci"><span>✓</span> 10 abordagens/dia para novos embaixadores</div>
+    <div class="ci"><span>✓</span> Relatório diário enviado ao Hux — 100% dos dias úteis</div>
+    <div class="ci"><span>✓</span> Mínimo 3 reuniões fechadas por semana</div>
+    <div class="ci"><span>✓</span> Mínimo 15 alunos ativos ao final do mês</div>
+  </div>
+  <div class="card">
+    <div class="stitle">Regras não negociáveis</div>
+    <div class="rule"><div style="font-size:16px">📧</div><div><div class="rt">Email WMA no Outlook</div><div class="rs">Prazo: 24h após assinatura</div></div></div>
+    <div class="rule"><div style="font-size:16px">💬</div><div><div class="rt">Responder Hux em até 2h</div><div class="rs">Horário comercial, seg–sex</div></div></div>
+    <div class="rule"><div style="font-size:16px">📋</div><div><div class="rt">Relatório diário ao Hux até 18h</div><div class="rs">Sem relatório = atividade não contabilizada</div></div></div>
+    <div class="rule"><div style="font-size:16px">📅</div><div><div class="rt">Check-in semanal com Eduardo</div><div class="rs">Toda sexta — resultado + próxima semana</div></div></div>
+    <div class="rule"><div style="font-size:16px">🚫</div><div><div class="rt">Sem registro = sem resultado</div><div class="rs">Ligação não registrada não conta para bônus</div></div></div>
+  </div>
+</div>
+
+<!-- FUNIL KPI -->
+
+<div class="screen" id="s1">
+  <div class="card">
+    <div class="stitle">Simulador — Ligações → Alunos Ativos</div>
+    <div style="margin-bottom:14px">
+      <div style="color:#aaa;font-size:13px">Ligações por dia: <strong id="lv" style="color:var(--gold)">20</strong></div>
+      <input type="range" min="5" max="60" value="20" id="lr" oninput="updateFunil()">
+    </div>
+    <div id="fsteps"></div>
+    <div class="receita-box" id="rbox"></div>
+  </div>
+  <div class="card">
+    <div class="stitle">Leitura do funil</div>
+    <p>Para fechar <strong style="color:var(--gold)">5 escolas</strong> precisa de ~40 ligações.<br>
+    Para ter <strong style="color:var(--gold)">40 alunos ativos</strong> precisa de 3 palestras com 500 alunos.<br>
+    O funil mostra onde o esforço vai — e elimina o achismo.</p>
+  </div>
+</div>
+
+<!-- ESCOLAS -->
+
+<div class="screen" id="s2">
+  <div class="stats s3">
+    <div class="stat"><div class="stat-val" style="color:#4A90D9" id="et">0</div><div class="stat-lbl">Total ligações</div></div>
+    <div class="stat"><div class="stat-val" style="color:#E8A838" id="er">0</div><div class="stat-lbl">Reuniões marcadas</div></div>
+    <div class="stat"><div class="stat-val" style="color:#5CB85C" id="ef">0</div><div class="stat-lbl">Palestras fechadas</div></div>
+  </div>
+  <div class="card">
+    <div class="stitle">📞 Ligações para Escolas</div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Dia</th><th>Escola</th><th>Telefone</th><th>Falou com</th><th>Cargo</th><th>Resultado</th><th>Follow-up</th><th>Obs.</th><th></th></tr></thead>
+      <tbody id="blig"></tbody>
+    </table></div>
+    <button class="btn-add" onclick="addRow('lig')">+ Adicionar</button>
+  </div>
+  <div class="card">
+    <div class="stitle">🚶 Visitas Presenciais</div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Dia</th><th>Escola</th><th>Tipo</th><th>Contato</th><th>Cargo</th><th>Resultado</th><th>Follow-up</th><th>Obs.</th><th></th></tr></thead>
+      <tbody id="bvis"></tbody>
+    </table></div>
+    <button class="btn-add" onclick="addRow('vis')">+ Adicionar</button>
+  </div>
+</div>
+
+<!-- EMBAIXADORES -->
+
+<div class="screen" id="s3">
+  <div class="stats s2">
+    <div class="stat"><div class="stat-val" style="color:#4A90D9" id="embt">0</div><div class="stat-lbl">Abordagens feitas</div></div>
+    <div class="stat"><div class="stat-val" style="color:#5CB85C" id="embo">0</div><div class="stat-lbl">Em onboarding</div></div>
+  </div>
+  <div class="card">
+    <div class="stitle">🎯 Prospecção de Novos Embaixadores</div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Dia</th><th>Canal</th><th>Nome</th><th>Abordagem</th><th>Resultado</th><th>Follow-up</th><th>Obs.</th><th></th></tr></thead>
+      <tbody id="bemb"></tbody>
+    </table></div>
+    <button class="btn-add" onclick="addRow('emb')">+ Adicionar</button>
+  </div>
+  <div class="card">
+    <div class="stitle">👥 Embaixadores Ativos</div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Nome</th><th>Status</th><th>Meta semana</th><th>Resultado</th><th>Próximo passo</th><th>Obs.</th><th></th></tr></thead>
+      <tbody id="bativos"></tbody>
+    </table></div>
+    <button class="btn-add" onclick="addRow('ativos')">+ Adicionar</button>
+  </div>
+</div>
+
+<!-- PALESTRAS -->
+
+<div class="screen" id="s4">
+  <div class="stats s3">
+    <div class="stat"><div class="stat-val" style="color:#7B68EE" id="pc">0</div><div class="stat-lbl">Palestras realizadas</div></div>
+    <div class="stat"><div class="stat-val" style="color:#4A90D9" id="pa">0</div><div class="stat-lbl">Alunos alcançados</div></div>
+    <div class="stat"><div class="stat-val" style="color:#5CB85C" id="pav">0</div><div class="stat-lbl">Alunos ativos gerados</div></div>
+  </div>
+  <div class="card">
+    <div class="stitle">🎤 Registro de Palestras</div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Dia</th><th>Escola</th><th>Tipo</th><th>Alunos</th><th>Pais</th><th>Interessados</th><th>Link pgto</th><th>Ativos</th><th>Parceria</th><th>Obs.</th><th></th></tr></thead>
+      <tbody id="bpal"></tbody>
+    </table></div>
+    <button class="btn-add" onclick="addRow('pal')">+ Adicionar</button>
+  </div>
+</div>
+
+<!-- ALUNOS & PAIS -->
+
+<div class="screen" id="s5">
+  <div class="stats s3">
+    <div class="stat"><div class="stat-val" style="color:#E8A838" id="app">0</div><div class="stat-lbl">Link pgto enviado</div></div>
+    <div class="stat"><div class="stat-val" style="color:#5CB85C" id="apa">0</div><div class="stat-lbl">Alunos ativos</div></div>
+    <div class="stat"><div class="stat-val" style="color:var(--gold)" id="apm">$0</div><div class="stat-lbl">MRR gerado</div></div>
+  </div>
+  <div class="card">
+    <div class="stitle">👨‍👩‍👧 Pipeline Pais & Alunos</div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Dia</th><th>Escola</th><th>Responsável</th><th>Aluno</th><th>Contato</th><th>Interesse</th><th>Link pgto</th><th>Status</th><th>Plano</th><th>Obs.</th><th></th></tr></thead>
+      <tbody id="bap"></tbody>
+    </table></div>
+    <button class="btn-add" onclick="addRow('ap')">+ Adicionar</button>
+  </div>
+</div>
+
+<!-- DIÁRIO -->
+
+<div class="screen" id="s6">
+  <div class="card" style="border-color:#1a2a1a">
+    <div class="stitle">Regra de Ouro</div>
+    <p>Relatório enviado ao <strong style="color:var(--gold)">Hux até as 18h</strong>, todo dia útil. Sem envio = atividade <strong style="color:#D9534F">não contabilizada</strong> para o bônus.</p>
+  </div>
+  <div class="stats s2">
+    <div class="stat"><div class="stat-val" style="color:#5CB85C" id="de">0/0</div><div class="stat-lbl">Dias com relatório enviado</div></div>
+    <div class="stat"><div class="stat-val" style="color:#4A90D9" id="dl">0</div><div class="stat-lbl">Total lig. escolas no período</div></div>
+  </div>
+  <div class="card">
+    <div class="stitle">📅 Resumo Diário</div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Dia</th><th>Lig.Esc.</th><th>Visitas</th><th>Lig.Emb.</th><th>Reuniões</th><th>Palestras</th><th>Ativos</th><th>Destaque</th><th>Bloqueio</th><th>Próximo passo</th><th>Hux?</th><th></th></tr></thead>
+      <tbody id="bdiario"></tbody>
+    </table></div>
+    <button class="btn-add" onclick="addRow('diario')">+ Adicionar</button>
+  </div>
+</div>
+
+</div>
+<script>
+function showTab(i){
+  document.querySelectorAll('.screen').forEach((s,j)=>s.classList.toggle('active',i===j));
+  document.querySelectorAll('.tabs button').forEach((b,j)=>b.classList.toggle('active',i===j));
+}
+document.querySelectorAll('.tabs button').forEach((btn,i)=>{
+  btn.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();showTab(i);});
+  btn.addEventListener('touchstart',function(e){e.preventDefault();e.stopPropagation();showTab(i);},{passive:false});
+});
+function updateFunil(){
+  const lig=+document.getElementById('lr').value;
+  document.getElementById('lv').textContent=lig;
+  const r=Math.round(lig*.15),p=Math.round(r*.6),a=p*500,pa=Math.round(a*.2),c=Math.round(pa*.4),rec=c*15;
+  const steps=[
+    {l:'Ligações feitas',v:lig,c:'#4A90D9'},
+    {l:'Reuniões fechadas (15%)',v:r,c:'#7B68EE'},
+    {l:'Palestras realizadas (60%)',v:p,c:'#E8A838'},
+    {l:'Alunos mobilizados (×500)',v:a.toLocaleString(),c:'#5CB85C'},
+    {l:'Pais presentes (20%)',v:pa,c:'#D9534F'},
+    {l:'Compraram o programa (40%)',v:c,c:'#C9A84C'},
+  ];
+  document.getElementById('fsteps').innerHTML=steps.map(s=>`
+    <div class="funil-step">
+      <div class="funil-row"><span style="color:#ccc;font-size:12px">${s.l}</span><strong style="color:${s.c};font-size:14px">${s.v}</strong></div>
+      <div class="bar-bg"><div class="bar-fill" style="background:${s.c};width:${Math.min(100,(typeof s.v==='number'?s.v:parseInt(s.v.replace(',','')))/lig*5)}%"></div></div>
+    </div>`).join('');
+  document.getElementById('rbox').innerHTML=`<span style="color:#5CB85C;font-size:13px">💰 Receita estimada: </span><strong style="color:#C9A84C;font-size:18px">$${rec.toLocaleString()}/mês</strong>`;
+}
+updateFunil();
+
+const CFG={
+lig:{b:‘blig’,cols:[{t:‘i’},{t:‘i’},{t:‘i’},{t:‘i’},{t:‘i’},{t:‘s’,o:[’—’,‘Não atendeu’,‘Sem interesse’,‘Retornar’,‘Reunião marcada’,‘Palestra fechada’]},{t:‘i’},{t:‘i’}]},
+vis:{b:‘bvis’,cols:[{t:‘i’},{t:‘i’},{t:‘s’,o:[’—’,‘Pública’,‘Privada’]},{t:‘i’},{t:‘i’},{t:‘s’,o:[’—’,‘Não recebeu’,‘Deixou material’,‘Reunião marcada’,‘Palestra fechada’]},{t:‘i’},{t:‘i’}]},
+emb:{b:‘bemb’,cols:[{t:‘i’},{t:‘s’,o:[’—’,‘LinkedIn’,‘Instagram’,‘WhatsApp’,‘Indicação’,‘Outro’]},{t:‘i’},{t:‘s’,o:[’—’,‘Mensagem’,‘Ligação’,‘DM’]},{t:‘s’,o:[’—’,‘Sem resposta’,‘Não interessado’,‘Quer mais info’,‘Reunião marcada’,‘Onboarding’]},{t:‘i’},{t:‘i’}]},
+ativos:{b:‘bativos’,cols:[{t:‘i’},{t:‘s’,o:[’—’,‘Performando bem’,‘Em avaliação’,‘Problema familiar’,‘Inativo’]},{t:‘i’},{t:‘i’},{t:‘i’},{t:‘i’}]},
+pal:{b:‘bpal’,cols:[{t:‘i’},{t:‘i’},{t:‘s’,o:[’—’,‘Pública’,‘Privada’]},{t:‘i’},{t:‘i’},{t:‘i’},{t:‘s’,o:[’—’,‘Sim’,‘Não’]},{t:‘i’},{t:‘s’,o:[’—’,‘Não’,‘Em negociação’,‘Fechada’]},{t:‘i’}]},
+ap:{b:‘bap’,cols:[{t:‘i’},{t:‘i’},{t:‘i’},{t:‘i’},{t:‘i’},{t:‘s’,o:[’—’,‘Alto’,‘Médio’,‘Baixo’,‘Não quis’]},{t:‘s’,o:[’—’,‘Enviado’,‘Não’]},{t:‘s’,o:[’—’,‘Pendente’,‘Ativo’,‘Desistiu’]},{t:‘s’,o:[’—’,‘Foundation $15’,‘Performance $30’,‘Elite $50’,‘Inner Circle $80’]},{t:‘i’}]},
+diario:{b:‘bdiario’,cols:[{t:‘i’},{t:‘i’},{t:‘i’},{t:‘i’},{t:‘i’},{t:‘i’},{t:‘i’},{t:‘i’},{t:‘i’},{t:‘i’},{t:‘s’,o:[’—’,‘Sim’,‘Não’]}]}
+};
+
+function addRow(key,vals){
+const cfg=CFG[key];
+const tbody=document.getElementById(cfg.b);
+const tr=document.createElement(‘tr’);
+cfg.cols.forEach((col,ci)=>{
+const td=document.createElement(‘td’);
+let el;
+if(col.t===‘s’){
+el=document.createElement(‘select’);
+col.o.forEach(o=>{const op=document.createElement(‘option’);op.textContent=o;el.appendChild(op);});
+} else {
+el=document.createElement(‘input’);el.type=‘text’;
+}
+if(vals&&vals[ci])el.value=vals[ci];
+el.addEventListener(‘change’,updateStats);
+el.addEventListener(‘input’,updateStats);
+td.appendChild(el);tr.appendChild(td);
+});
+const tdx=document.createElement(‘td’);
+const bx=document.createElement(‘button’);
+bx.className=‘btn-del’;bx.textContent=‘✕’;
+bx.onclick=()=>{tr.remove();updateStats();};
+tdx.appendChild(bx);tr.appendChild(tdx);
+tbody.appendChild(tr);updateStats();
+}
+
+addRow(‘ativos’,[‘Mara’,‘Performando bem’,’’,’’,’’,’’]);
+addRow(‘ativos’,[‘Nery’,‘Problema familiar’,’’,’’,’’,’’]);
+addRow(‘ativos’,[‘Tatiana’,‘Em avaliação’,’’,’’,’’,’’]);
+
+function getRows(id){
+return Array.from(document.getElementById(id).querySelectorAll(‘tr’)).map(tr=>
+Array.from(tr.querySelectorAll(‘input,select’)).map(el=>el.value));
+}
+
+function updateStats(){
+const lig=getRows(‘blig’);
+document.getElementById(‘et’).textContent=lig.length;
+document.getElementById(‘er’).textContent=lig.filter(r=>r[5]===‘Reunião marcada’).length;
+document.getElementById(‘ef’).textContent=lig.filter(r=>r[5]===‘Palestra fechada’).length;
+const emb=getRows(‘bemb’);
+document.getElementById(‘embt’).textContent=emb.length;
+document.getElementById(‘embo’).textContent=emb.filter(r=>r[4]===‘Onboarding’).length;
+const pal=getRows(‘bpal’);
+document.getElementById(‘pc’).textContent=pal.length;
+document.getElementById(‘pa’).textContent=pal.reduce((a,r)=>a+(parseInt(r[3])||0),0);
+document.getElementById(‘pav’).textContent=pal.reduce((a,r)=>a+(parseInt(r[7])||0),0);
+const ap=getRows(‘bap’);
+document.getElementById(‘app’).textContent=ap.filter(r=>r[6]===‘Enviado’).length;
+const atv=ap.filter(r=>r[7]===‘Ativo’);
+document.getElementById(‘apa’).textContent=atv.length;
+const pm={‘Foundation $15’:15,‘Performance $30’:30,‘Elite $50’:50,‘Inner Circle $80’:80};
+document.getElementById(‘apm’).textContent=’$’+atv.reduce((a,r)=>a+(pm[r[8]]||0),0);
+const d=getRows(‘bdiario’);
+document.getElementById(‘de’).textContent=d.filter(r=>r[10]===‘Sim’).length+’/’+(d.length||’—’);
+document.getElementById(‘dl’).textContent=d.reduce((a,r)=>a+(parseInt(r[1])||0),0);
+}
+</script>
+
+</body>
+</html>
